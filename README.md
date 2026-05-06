@@ -1,22 +1,34 @@
+<div align="center">
+
 # La Dictée Magique
 
-Recréation web du jouet électronique **La Dictée Magique** de Texas Instruments (1981), connu sous le nom *Speak & Spell* en version anglaise.
+**Recréation web fidèle du jouet électronique culte de Texas Instruments (1981)**
 
-![La Dictée Magique](https://img.shields.io/badge/Texas%20Instruments-1981-red?style=flat-square)
-![HTML](https://img.shields.io/badge/HTML-CSS-JS-yellow?style=flat-square)
-![Aucune dépendance](https://img.shields.io/badge/d%C3%A9pendances-aucune-green?style=flat-square)
+*Speak & Spell · en français · dans ton navigateur*
+
+[**▶ Jouer maintenant**](https://dicteemagique-de010.web.app)
+
+[![Live Demo](https://img.shields.io/badge/demo-en%20ligne-brightgreen?style=for-the-badge)](https://dicteemagique-de010.web.app)
+[![Texas Instruments](https://img.shields.io/badge/Texas%20Instruments-1981-D4001C?style=for-the-badge)](https://en.wikipedia.org/wiki/Speak_%26_Spell_(toy))
+[![No Build](https://img.shields.io/badge/build-aucun-FFD700?style=for-the-badge)]()
+[![Vanilla JS](https://img.shields.io/badge/vanilla-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-yellow?style=for-the-badge)]()
+
+</div>
 
 ---
 
 ## Aperçu
 
-L'interface reproduit fidèlement le jouet original : boîtier rouge, afficheur VFD vert phosphore, clavier alphabétique jaune-ambre et synthèse vocale en français.
+Une recréation pixel-près du jouet original : boîtier rouge moulé, **afficheur VFD vert phosphore**, clavier alphabétique jaune-ambre et **synthèse vocale française** native. Un seul fichier HTML, zéro dépendance, jouable hors-ligne.
+
+> *« La Dictée Magique est l'un des premiers produits grand public à utiliser la synthèse vocale à bas coût. »*
+> — Texas Instruments, 1981
 
 ---
 
 ## Comment jouer
 
-Le jeu propose **4 modes** et **4 niveaux de difficulté**.
+Choisis un **mode**, un **niveau**, et c'est parti.
 
 ### Modes de jeu
 
@@ -27,71 +39,79 @@ Le jeu propose **4 modes** et **4 niveaux de difficulté**.
 | **DIS-LE** | Mémorise le mot affiché pendant 3 secondes, puis épelle-le de mémoire. |
 | **LETTRE** | La voix dit une lettre. Appuie sur la bonne touche. |
 
-### Niveaux
+### Niveaux de difficulté
 
 | Niveau | Longueur des mots | Exemples |
-|--------|-------------------|---------|
-| 1 | 2–3 lettres | EAU, JEU, AMI |
-| 2 | 4 lettres | LUNE, VENT, PAIN |
-| 3 | 5 lettres | FLEUR, TRAIN, NUAGE |
-| 4 | 6–7 lettres | SOLEIL, DRAGON, MAISON |
+|:------:|:-----------------:|----------|
+| **1** | 2–3 lettres | EAU · JEU · AMI |
+| **2** | 4 lettres | LUNE · VENT · PAIN |
+| **3** | 5 lettres | FLEUR · TRAIN · NUAGE |
+| **4** | 6–7 lettres | SOLEIL · DRAGON · MAISON |
 
-### Boutons
+### Commandes
 
-- **♪ RÉPÉTER** — rejoue la prononciation du mot ou de la lettre
-- **⌫ EFFACER** — efface la dernière lettre saisie
-- **✓ ENTRER** — valide la réponse
-
-### Raccourcis clavier
-
-| Touche | Action |
-|--------|--------|
-| `A` – `Z` | Saisir une lettre |
-| `Entrée` | Valider la réponse |
-| `Backspace` | Effacer la dernière lettre |
-| `Espace` | Répéter le mot |
+| Bouton | Raccourci clavier | Action |
+|--------|-------------------|--------|
+| **♪ RÉPÉTER** | `Espace` | Rejoue la prononciation |
+| **⌫ EFFACER** | `Backspace` | Efface la dernière lettre |
+| **✓ ENTRER** | `Entrée` | Valide la réponse |
+| Lettres | `A` – `Z` | Saisir une lettre |
 
 ---
 
 ## Lancer le jeu
 
-Le jeu est un **fichier HTML autonome**, aucun serveur ni installation nécessaire.
+### En ligne
+
+> **[dicteemagique-de010.web.app](https://dicteemagique-de010.web.app)** — rien à installer.
+
+### En local
+
+Le jeu tient dans un **fichier HTML autonome**. Pas de serveur, pas de `npm install`, pas de build.
 
 ```bash
-# Ouvrir directement dans le navigateur
-open DicteeMagique/index.html
+open index.html
 ```
 
-Ou glisse-dépose le fichier `index.html` dans n'importe quel navigateur moderne.
+Ou glisse-dépose le fichier dans n'importe quel navigateur moderne.
 
 ---
 
 ## Fonctionnalités
 
-- Synthèse vocale française (Web Speech API) — fonctionne sur Chrome, Safari, Firefox
-- Chaque lettre est prononcée à la frappe
-- Feedback visuel sur l'afficheur VFD (flash vert = correct, flash rouge = erreur)
-- Score et compteur de mots en temps réel
-- 100+ mots français répartis en 4 niveaux
-- Compatible mobile (tactile) et desktop (clavier physique)
+- **Synthèse vocale française** native (Web Speech API) — Chrome, Safari, Firefox
+- **Feedback temps réel** : flash vert sur réussite, flash rouge sur erreur
+- Chaque lettre est **prononcée à la frappe**
+- **Score et compteur de mots** affichés en continu
+- **100+ mots français** soigneusement sélectionnés sur 4 niveaux
+- **Tactile et clavier** : compatible mobile et desktop
+- **Hors-ligne** : un seul fichier, ouvrable depuis le disque
 
 ---
 
-## Technique
+## Sous le capot
 
-Fichier unique `index.html` — HTML, CSS et JavaScript vanilla, sans dépendance externe.
+Un seul fichier `index.html`. HTML, CSS et JavaScript vanilla. Aucune dépendance externe.
 
-| Élément | Détail |
-|---------|--------|
-| Afficheur | Simulation VFD via `text-shadow` CSS |
-| Voix | Web Speech API (`SpeechSynthesisUtterance`, `lang: fr-FR`) |
-| Clavier | Événements `click` (souris/tactile) + `keydown` (clavier physique) |
+| Composant | Implémentation |
+|-----------|---------------|
+| Afficheur VFD | Effet phosphore vert via `text-shadow` CSS |
+| Voix | `SpeechSynthesisUtterance` (`lang: fr-FR`) |
+| Clavier | `keydown` (physique) + `click` (souris/tactile) |
+| Boîtier | Dégradés CSS, pas d'images |
 
 ---
 
 ## Inspiration
 
-> *"La Dictée Magique est l'un des premiers produits grand public à utiliser la synthèse vocale à bas coût."*
-> — Texas Instruments, 1981
+Le jouet original comportait **142 mots** répartis en 4 niveaux de difficulté, élaborés avec le linguiste **Jacques Capelovici** (Maître Capello).
 
-Le jouet original comportait 142 mots en 4 niveaux de difficulté, élaborés avec le linguiste **Jacques Capelovici** (Maître Capello). Il a notamment été utilisé par E.T. dans le film de Steven Spielberg (1982).
+Il a notamment été utilisé par **E.T.** dans le film de Steven Spielberg (1982) pour appeler sa planète.
+
+---
+
+<div align="center">
+
+Fait avec ♥ — un seul fichier HTML, comme à l'ancienne.
+
+</div>
